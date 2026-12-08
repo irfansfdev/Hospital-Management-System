@@ -39,6 +39,10 @@ type Props = {
   doctor: EditDoctorData;
 };
 function formatPhoneForForm(phone: string) {
+  if (phone.startsWith("+92")) {
+    return `0${phone.slice(3)}`;
+  }
+
   if (phone.startsWith("92")) {
     return `0${phone.slice(2)}`;
   }

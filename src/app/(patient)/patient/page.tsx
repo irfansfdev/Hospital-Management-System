@@ -2,6 +2,7 @@ import Link from "next/link";
 import { FiPlus } from "react-icons/fi";
 import Button from "@/components/ui/button";
 import { createClient } from "@/lib/supabase/server";
+import { supabaseAdmin } from "@/lib/supabase/admin";
  
 import {
   getAppointments,
@@ -33,7 +34,7 @@ export default async function PatientDashboardPage() {
  
   if (!user) {
     return (
-      <div className="rounded-xl border border-slate-200 bg-white p-6 dark:border-gray-700 dark:bg-gray-900">
+      <div className="rounded-xl border border-slate-200 bg-white p-6 dark:border-gray-700 dark:bg-card">
         <p className="text-sm text-slate-500 dark:text-gray-400">
           Please log in to view your dashboard.
         </p>
@@ -41,19 +42,47 @@ export default async function PatientDashboardPage() {
     );
   }
  
-  const { data: patientRecord, error: patientError } = await supabase
+  const { data: ensuredPatient, error: patientError } = await supabaseAdmin
     .from("patients")
+    .upsert(
+      { profile_id: user.id },
+      { onConflict: "profile_id", ignoreDuplicates: true },
+    )
     .select("id")
-    .eq("profile_id", user.id)
-    .single();
- 
-  if (patientError || !patientRecord) {
-    console.error("PATIENT RECORD ERROR:", patientError);
+    .maybeSingle();
+
+  let patientRecord = ensuredPatient;
+  let patientRecordError = patientError;
+
+  if (!patientError && !patientRecord) {
+    const { data: existingPatient, error: lookupError } = await supabaseAdmin
+      .from("patients")
+      .select("id")
+      .eq("profile_id", user.id)
+      .maybeSingle();
+
+    if (lookupError) {
+      patientRecordError = lookupError;
+      console.error("PATIENT RECORD LOOKUP ERROR:", {
+        code: lookupError.code,
+        message: lookupError.message,
+      });
+    }
+
+    patientRecord = existingPatient;
+  }
+
+  if (patientRecordError || !patientRecord) {
+    console.error("PATIENT RECORD ERROR:", {
+      code: patientRecordError?.code,
+      message: patientRecordError?.message ?? "No patient row was returned.",
+      profileId: user.id,
+    });
  
     return (
-      <div className="rounded-xl border border-slate-200 bg-white p-6 dark:border-gray-700 dark:bg-gray-900">
+      <div className="rounded-xl border border-slate-200 bg-white p-6 dark:border-gray-700 dark:bg-card">
         <p className="text-sm text-slate-500 dark:text-gray-400">
-          Patient profile not found.
+          We could not set up your patient profile. Please try again or contact support.
         </p>
       </div>
     );

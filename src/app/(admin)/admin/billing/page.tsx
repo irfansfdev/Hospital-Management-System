@@ -70,7 +70,7 @@ export default async function BillingPage() {
                 font-medium
                 text-[#2E37A4]
                 dark:border-[#6366F1]
-                dark:bg-[#1E1B4B]
+                dark:bg-page
                 dark:text-[#A5B4FC]
                 sm:px-3
                 sm:py-1.5

@@ -15,7 +15,7 @@ const labelStyle: React.CSSProperties = {
 const labelClass = "text-[#0A1B39] dark:!text-[#F8FAFC]";
 
 const inputClass =
-  "w-full rounded-lg px-3 py-2 text-[14px] font-normal text-[#0A1B39] dark:text-[#F8FAFC] dark:bg-[#121C31] dark:border-[#3A4A63] outline-none focus:border-[#4F46E5] placeholder:text-[#98A2B3] dark:placeholder:text-[#94A3B8]";
+  "w-full rounded-lg px-3 py-2 text-[14px] font-normal text-[#0A1B39] dark:text-[#F8FAFC] dark:bg-page dark:border-[#3A4A63] outline-none focus:border-[#4F46E5] placeholder:text-[#98A2B3] dark:placeholder:text-[#94A3B8]";
 
 const inputStyle: React.CSSProperties = {
   border: "1px solid #98A2B3",
@@ -255,7 +255,7 @@ export default function ProfileForm({
         <button
           type="button"
           onClick={handleCancel}
-          className="w-full sm:w-auto rounded-lg border border-[#98A2B3] dark:border-[#3A4A63] px-5 py-2 text-sm font-medium text-[#344054] dark:text-[#F8FAFC] hover:bg-gray-50 dark:hover:bg-[#18243A] active:scale-95 transition-all duration-150"
+          className="w-full sm:w-auto rounded-lg border border-[#98A2B3] dark:border-[#3A4A63] px-5 py-2 text-sm font-medium text-[#344054] dark:text-[#F8FAFC] hover:bg-gray-50 dark:hover:bg-page active:scale-95 transition-all duration-150"
         >
           Cancel
         </button>

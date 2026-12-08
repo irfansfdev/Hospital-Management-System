@@ -100,7 +100,7 @@ export default function DoctorSchedule({ schedules }: Props) {
                   bg-gray-50/60
 
                   dark:border-[#2A3850]
-                  dark:bg-[#0D1B31]
+                  dark:bg-page
                 "
               >
                 <th

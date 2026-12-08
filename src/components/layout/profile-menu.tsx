@@ -46,10 +46,10 @@ export function ProfileMenu({
       </button>
  
       {showProfileMenu && (
-        <div className="absolute right-0 top-14 w-[270px] rounded-xl border border-[#E5E7EB] bg-white shadow-xl overflow-hidden z-50 dark:border-[#2A3850] dark:bg-[#111D2E]">
+        <div className="absolute right-0 top-14 w-[270px] rounded-xl border border-[#E5E7EB] bg-white shadow-xl overflow-hidden z-50 dark:border-[#2A3850] dark:bg-page">
          
           {/* Profile Header */}
-          <div className="flex items-center gap-3 px-5 py-4 bg-[#F7F8FC] dark:bg-[#18243A]">
+          <div className="flex items-center gap-3 px-5 py-4 bg-[#F7F8FC] dark:bg-page">
             {avatarUrl ? (
               <Image
                 src={avatarUrl}
@@ -79,7 +79,7 @@ export function ProfileMenu({
           <div className="py-2">
             <Link
               href={profileSettingsHref}
-              className="flex w-full items-center gap-3 px-5 py-2.5 text-sm text-[#344054] hover:bg-[#F7F8FC] dark:text-[#CBD5E1] dark:hover:bg-[#18243A]"
+              className="flex w-full items-center gap-3 px-5 py-2.5 text-sm text-[#344054] hover:bg-[#F7F8FC] dark:text-[#CBD5E1] dark:hover:bg-page"
               onClick={() => setShowProfileMenu(false)}
             >
               <UserCog size={18} />

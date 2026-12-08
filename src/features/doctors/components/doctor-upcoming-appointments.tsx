@@ -122,7 +122,7 @@ export default function DoctorUpcomingAppointments({ appointments }: Props) {
                   overflow-hidden rounded-full
                   bg-gray-100
 
-                  dark:bg-[#1E293B]
+                  dark:bg-page
                 "
               >
                 {appointment.patient.avatar_url ? (

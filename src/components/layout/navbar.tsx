@@ -40,7 +40,7 @@ export async function Navbar({
       <div className="ml-auto flex shrink-0 items-center gap-1.5 sm:gap-2 md:gap-3">
         <Link
           href={profileSettingsHref}
-          className="flex h-9 w-9 items-center justify-center rounded-full border border-[#E5E7EB] text-[#0A1B39] hover:bg-[#F7F8FC] dark:border-[#3A4A63] dark:text-[#CBD5E1] dark:hover:bg-[#18243A] sm:h-10 sm:w-10"
+          className="flex h-9 w-9 items-center justify-center rounded-full border border-[#E5E7EB] text-[#0A1B39] hover:bg-[#F7F8FC] dark:border-[#3A4A63] dark:text-[#CBD5E1] dark:hover:bg-page sm:h-10 sm:w-10"
         >
           <Settings size={18} />
         </Link>

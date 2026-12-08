@@ -35,7 +35,7 @@ export default function RecentActivityCard({
     .slice(0, 5);
 
   return (
-    <div className="rounded-xl border border-slate-200 bg-white p-4 dark:border-gray-700 dark:bg-gray-900 sm:p-5">
+    <div className="rounded-xl border border-slate-200 bg-white p-4 dark:border-gray-700 dark:bg-card sm:p-5">
       <h2 className="mb-4 text-base font-semibold text-slate-900 dark:text-white">
         Recent Activity
       </h2>

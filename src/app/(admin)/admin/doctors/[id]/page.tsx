@@ -43,7 +43,7 @@ export default async function DoctorDetailPage({ params }: PageProps) {
             mt-6 rounded-xl border border-slate-200 bg-white
             p-8 text-center
             dark:border-[#2A3850]
-            dark:bg-[#111318]
+            dark:bg-card
           "
         >
           <h1 className="text-lg font-semibold text-slate-900 dark:text-[#F1F5F9]">

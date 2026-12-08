@@ -41,7 +41,7 @@ export default async function PatientLayout({
         min-w-0
         overflow-x-hidden
         bg-[#F7F8FC]
-        dark:bg-[#091326]
+        dark:bg-page
       "
     >
       {/* SIDEBAR */}
@@ -81,7 +81,7 @@ export default async function PatientLayout({
             overflow-x-hidden
             bg-[#F7F8FC]
             p-4
-            dark:bg-gray-950
+            dark:bg-page
             sm:p-6
             md:p-8
           "

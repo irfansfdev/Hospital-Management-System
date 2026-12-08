@@ -15,7 +15,10 @@ import {
   type Doctor,
 } from "@/features/patients/actions";
 
-import { patientSchema } from "@/features/patients/schema";
+import {
+  patientEditSchema,
+  patientSchema,
+} from "@/features/patients/schema";
 
 type PatientFormData = {
   full_name: string;
@@ -163,7 +166,8 @@ export default function PatientForm({
   ) {
     e.preventDefault();
 
-    const result = patientSchema.safeParse(form);
+    const schema = patientId ? patientEditSchema : patientSchema;
+    const result = schema.safeParse(form);
 
     if (!result.success) {
       const fieldErrors: Partial<
@@ -187,7 +191,7 @@ export default function PatientForm({
 
     try {
       if (patientId) {
-        await updatePatient(patientId, form);
+        await updatePatient(patientId, form, imageFile);
         toast.success("Patient updated successfully");
       } else {
         await createPatient({
@@ -218,7 +222,7 @@ export default function PatientForm({
   return (
     <form onSubmit={handleSubmit}>
       <div className="mx-auto w-full max-w-3xl px-4 sm:px-6 lg:px-0">
-        <div className="w-full rounded-lg bg-white p-4 shadow-sm dark:bg-gray-900 sm:p-6 lg:rounded-none lg:p-8">
+        <div className="w-full rounded-lg bg-white p-4 shadow-sm dark:bg-card sm:p-6 lg:rounded-none lg:p-8">
           <h2 className="text-lg font-semibold text-slate-900 dark:text-white sm:text-xl">
             Patient Information
           </h2>
@@ -269,7 +273,7 @@ export default function PatientForm({
                       ? "Leave blank to keep unchanged"
                       : "Enter or generate a password"
                   }
-                  className="min-w-0 flex-1 rounded-lg border border-slate-300 bg-slate-50 px-3 py-2.5 text-sm text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-blue-500 focus:ring-2 focus:ring-blue-100 dark:border-gray-700 dark:bg-gray-800 dark:text-white dark:placeholder:text-gray-500 dark:focus:border-blue-500 dark:focus:ring-blue-500/20"
+                  className="min-w-0 flex-1 rounded-lg border border-slate-300 bg-slate-50 px-3 py-2.5 text-sm text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-blue-500 focus:ring-2 focus:ring-blue-100 dark:border-gray-700 dark:bg-surface dark:text-white dark:placeholder:text-gray-500 dark:focus:border-blue-500 dark:focus:ring-blue-500/20"
                 />
 
                 <button
@@ -277,7 +281,7 @@ export default function PatientForm({
                   onClick={generatePassword}
                   title="Generate Password"
                   aria-label="Generate Password"
-                  className="inline-flex h-[42px] w-[42px] shrink-0 items-center justify-center rounded-lg border border-blue-200 bg-blue-50 text-blue-700 transition hover:border-blue-300 hover:bg-blue-100 active:scale-[0.95] dark:border-blue-900 dark:bg-blue-950 dark:text-blue-400 dark:hover:border-blue-800 dark:hover:bg-blue-900"
+                  className="inline-flex h-[42px] w-[42px] shrink-0 items-center justify-center rounded-lg border border-blue-200 bg-blue-50 text-blue-700 transition hover:border-blue-300 hover:bg-blue-100 active:scale-[0.95] dark:border-blue-900 dark:bg-page dark:text-blue-400 dark:hover:border-blue-800 dark:hover:bg-page"
                 >
                   <RefreshCw size={17} />
                 </button>
@@ -292,10 +296,15 @@ export default function PatientForm({
 
             <FormInput
               label="Phone Number"
-              required
+              required={!patientId}
               type="tel"
-              placeholder="Enter phone number"
+              placeholder={
+                patientId
+                  ? "Phone number cannot be changed"
+                  : "Enter phone number"
+              }
               value={form.phone}
+              readOnly={!!patientId}
               error={errors.phone}
               onChange={(e) =>
                 handleChange("phone", e.target.value)

@@ -20,7 +20,7 @@ const labelStyle: React.CSSProperties = {
 };
 
 const inputClass =
-  "w-full rounded-lg border border-[#E7E8EB] bg-white px-3 py-2 text-[14px] font-normal text-[#667085] outline-none placeholder:text-[#98A2B3] focus:border-[#4F46E5] dark:border-gray-700 dark:bg-[#111F33] dark:text-gray-200 dark:placeholder:text-gray-500";
+  "w-full rounded-lg border border-[#E7E8EB] bg-white px-3 py-2 text-[14px] font-normal text-[#667085] outline-none placeholder:text-[#98A2B3] focus:border-[#4F46E5] dark:border-gray-700 dark:bg-page dark:text-gray-200 dark:placeholder:text-gray-500";
 
 const inputStyle: React.CSSProperties = {
   border: "1px solid #E7E8EB",
@@ -142,7 +142,7 @@ export default function ContactInformation({
 
             <div className="relative h-20 w-20">
               <label className="group relative cursor-pointer">
-                <div className="flex h-20 w-20 items-center justify-center overflow-hidden rounded-full border-2 border-slate-300 bg-slate-50 dark:border-gray-700 dark:bg-[#111F33]">
+                <div className="flex h-20 w-20 items-center justify-center overflow-hidden rounded-full border-2 border-slate-300 bg-slate-50 dark:border-gray-700 dark:bg-page">
                   {preview ? (
                     <Image
                       src={preview}
@@ -245,8 +245,8 @@ export default function ContactInformation({
                 }}
                 className={`${inputClass} ${
                   isEdit
-                    ? "cursor-not-allowed bg-[#F5F6F8] text-[#667085] dark:bg-[#0D1A2D] dark:text-gray-400"
-                    : "bg-white dark:bg-[#111F33]"
+                    ? "cursor-not-allowed bg-[#F5F6F8] text-[#667085] dark:bg-page dark:text-gray-400"
+                    : "bg-white dark:bg-page"
                 }`}
                 style={getInputStyle("email")}
               />

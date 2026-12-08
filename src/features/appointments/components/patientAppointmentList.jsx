@@ -115,7 +115,7 @@ export default function PatientAppointmentList({
     <div className="w-full relative">
       <div className="w-full min-h-[220px] overflow-x-auto bg-background rounded-xl border border-border shadow-sm">
         <table className="w-full text-left text-sm text-foreground">
-          <thead className="border-b border-border bg-black/[0.02] dark:bg-white/[0.02] text-muted-foreground">
+          <thead className="border-b border-border bg-black/[0.02] dark:bg-page text-muted-foreground">
             <tr>
               <th className="px-6 py-4 font-semibold whitespace-nowrap">Date & Time</th>
               <th className="px-6 py-4 font-semibold whitespace-nowrap">Doctor</th>
@@ -385,7 +385,7 @@ export default function PatientAppointmentList({
               )}
             </div>
 
-            <div className="p-4 border-t border-border flex justify-end gap-2 bg-black/[0.02] dark:bg-white/[0.02]">
+            <div className="p-4 border-t border-border flex justify-end gap-2 bg-black/[0.02] dark:bg-page">
               <button
                 onClick={closeSidebar}
                 className="cursor-pointer px-3 py-1.5 text-xs font-medium text-foreground bg-background border border-border rounded-md hover:bg-black/5 dark:hover:bg-white/10 transition"

@@ -18,7 +18,7 @@ const labelStyle: React.CSSProperties = {
 };
 
 const inputClass =
-  "w-full rounded-lg border border-[#E7E8EB] bg-white px-3 py-2 text-[14px] font-normal text-[#667085] outline-none placeholder:text-[#98A2B3] focus:border-[#4F46E5] dark:border-gray-700 dark:bg-[#111F33] dark:text-gray-200 dark:placeholder:text-gray-500";
+  "w-full rounded-lg border border-[#E7E8EB] bg-white px-3 py-2 text-[14px] font-normal text-[#667085] outline-none placeholder:text-[#98A2B3] focus:border-[#4F46E5] dark:border-gray-700 dark:bg-page dark:text-gray-200 dark:placeholder:text-gray-500";
 
 const inputStyle: React.CSSProperties = {
   fontWeight: 400,
@@ -146,9 +146,9 @@ export default function AppointmentSchedule({
                           bg-[#F3F4F6] text-[#344054]
                           hover:bg-gray-200
 
-                          dark:bg-[#16243A]
+                          dark:bg-page
                           dark:text-gray-300
-                          dark:hover:bg-[#1D2D45]
+                          dark:hover:bg-page
                         `
                     }
                   `}
@@ -185,7 +185,7 @@ export default function AppointmentSchedule({
   ${inputClass}
   cursor-not-allowed
   bg-gray-50
-  dark:bg-[#16243A]
+  dark:bg-page
   dark:text-gray-400
 `}
                 style={inputStyle}

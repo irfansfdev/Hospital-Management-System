@@ -40,7 +40,7 @@ export default function DoctorAbout({ doctor }: Props) {
 
         {/* Phone */}
         <div className="flex items-start gap-6">
-          <div className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#F1F2FF] dark:bg-[#1A2550]">
+          <div className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#F1F2FF] dark:bg-page">
             <Phone className="h-4 w-4 text-[#2E37A4] dark:text-[#8B92E8]" />
           </div>
 
@@ -57,7 +57,7 @@ export default function DoctorAbout({ doctor }: Props) {
 
         {/* Email */}
         <div className="flex items-start gap-6">
-          <div className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#F1F2FF] dark:bg-[#1A2550]">
+          <div className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#F1F2FF] dark:bg-page">
             <Mail className="h-4 w-4 text-[#2E37A4] dark:text-[#8B92E8]" />
           </div>
 
@@ -74,7 +74,7 @@ export default function DoctorAbout({ doctor }: Props) {
 
         {/* Gender */}
         <div className="flex items-start gap-6">
-          <div className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#F1F2FF] dark:bg-[#1A2550]">
+          <div className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#F1F2FF] dark:bg-page">
             <UserRound className="h-4 w-4 text-[#2E37A4] dark:text-[#8B92E8]" />
           </div>
 
@@ -91,7 +91,7 @@ export default function DoctorAbout({ doctor }: Props) {
 
         {/* Location */}
         <div className="flex items-start gap-6">
-          <div className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#F1F2FF] dark:bg-[#1A2550]">
+          <div className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#F1F2FF] dark:bg-page">
             <MapPin className="h-4 w-4 text-[#2E37A4] dark:text-[#8B92E8]" />
           </div>
 

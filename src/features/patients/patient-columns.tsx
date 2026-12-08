@@ -25,7 +25,7 @@ export const columns = [
  
     render: (row: PatientRow) => (
       <div className="flex items-center gap-3">
-        <div className="flex h-10 w-10 items-center justify-center overflow-hidden rounded-full bg-slate-100 text-sm font-semibold text-slate-700 dark:bg-gray-800 dark:text-gray-300">
+        <div className="flex h-10 w-10 items-center justify-center overflow-hidden rounded-full bg-slate-100 text-sm font-semibold text-slate-700 dark:bg-surface dark:text-gray-300">
           {row.profile?.avatar_url ? (
             <img
               src={row.profile.avatar_url}
@@ -89,7 +89,7 @@ export const columns = [
  
     render: (row: PatientRow) => (
       <div className="flex items-center gap-3">
-        <div className="flex h-10 w-10 items-center justify-center overflow-hidden rounded-full bg-slate-100 dark:bg-gray-800">
+        <div className="flex h-10 w-10 items-center justify-center overflow-hidden rounded-full bg-slate-100 dark:bg-surface">
           {row.doctor?.profile?.avatar_url ? (
             <img
               src={row.doctor.profile.avatar_url}

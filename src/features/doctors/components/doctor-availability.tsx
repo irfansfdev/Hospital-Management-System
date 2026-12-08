@@ -59,8 +59,8 @@ export default function DoctorAvailability({
               key={day.value}
               className={`min-w-[100px] rounded-lg border px-3 py-3 text-center ${
                 schedule
-                  ? "border-[#2E37A4] bg-[#F1F2FF] dark:border-[#4A54C6] dark:bg-[#1A2550]"
-                  : "border-slate-200 bg-slate-50 dark:border-slate-700 dark:bg-[#111F35]"
+                  ? "border-[#2E37A4] bg-[#F1F2FF] dark:border-[#4A54C6] dark:bg-page"
+                  : "border-slate-200 bg-slate-50 dark:border-slate-700 dark:bg-page"
               }`}
             >
               <p
@@ -92,7 +92,7 @@ export default function DoctorAvailability({
       {/* Schedule Details */}
       <div className="mt-5 space-y-3">
         {activeSchedules.length === 0 ? (
-          <div className="rounded-lg bg-slate-50 p-4 text-center dark:bg-[#111F35]">
+          <div className="rounded-lg bg-slate-50 p-4 text-center dark:bg-page">
             <p className="text-sm text-slate-500 dark:text-slate-400">
               No active schedule available.
             </p>
@@ -119,7 +119,7 @@ export default function DoctorAvailability({
                 </div>
 
                 <div className="flex items-center gap-3">
-                  <span className="rounded-md bg-[#F1F2FF] px-3 py-1.5 text-xs font-medium text-[#2E37A4] dark:bg-[#1A2550] dark:text-[#8B92E8]">
+                  <span className="rounded-md bg-[#F1F2FF] px-3 py-1.5 text-xs font-medium text-[#2E37A4] dark:bg-page dark:text-[#8B92E8]">
                     {formatTime(schedule.startTime)}
                     {" - "}
                     {formatTime(schedule.endTime)}

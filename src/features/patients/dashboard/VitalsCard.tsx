@@ -40,7 +40,7 @@ export default function VitalsCard({
   ];
 
   return (
-    <div className="w-full rounded-xl border border-slate-200 bg-white dark:border-gray-700 dark:bg-gray-900">
+    <div className="w-full rounded-xl border border-slate-200 bg-white dark:border-gray-700 dark:bg-card">
       {/* Header */}
       <div className="border-b border-slate-100 px-4 py-4 dark:border-gray-700 sm:px-5">
         <h2 className="text-base font-bold text-slate-900 dark:text-white">

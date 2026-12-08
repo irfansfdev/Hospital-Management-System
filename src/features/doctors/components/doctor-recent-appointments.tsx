@@ -178,7 +178,7 @@ export default function DoctorRecentAppointments({ appointments }: Props) {
                     bg-gray-50/60
 
                     dark:border-[#2A3850]
-                    dark:bg-[#0D1B31]
+                    dark:bg-page
                   "
                 >
                   <th className="px-5 py-3 text-left text-xs font-medium text-[#667085] dark:text-[#94A3B8]">
@@ -223,7 +223,7 @@ export default function DoctorRecentAppointments({ appointments }: Props) {
                             overflow-hidden rounded-full
                             bg-gray-100
 
-                            dark:bg-[#1E293B]
+                            dark:bg-page
                           "
                         >
                           {appointment.patient.avatar_url ? (
@@ -311,7 +311,7 @@ export default function DoctorRecentAppointments({ appointments }: Props) {
 
                             dark:border-[#3A4A63]
                             dark:text-[#CBD5E1]
-                            dark:hover:bg-[#18243A]
+                            dark:hover:bg-page
                           "
                         >
                           <Eye size={14} />
@@ -405,7 +405,7 @@ export default function DoctorRecentAppointments({ appointments }: Props) {
                       overflow-hidden rounded-full
                       bg-gray-100
 
-                      dark:bg-[#1E293B]
+                      dark:bg-page
                     "
                   >
                     {appointment.patient.avatar_url ? (
@@ -459,7 +459,7 @@ export default function DoctorRecentAppointments({ appointments }: Props) {
 
                       dark:border-[#3A4A63]
                       dark:text-[#CBD5E1]
-                      dark:hover:bg-[#18243A]
+                      dark:hover:bg-page
                     "
                   >
                     <Eye size={14} />
@@ -520,7 +520,7 @@ export default function DoctorRecentAppointments({ appointments }: Props) {
                   hover:text-gray-900
 
                   dark:text-[#94A3B8]
-                  dark:hover:bg-[#18243A]
+                  dark:hover:bg-page
                   dark:hover:text-[#F1F5F9]
                 "
               >
@@ -604,7 +604,7 @@ export default function DoctorRecentAppointments({ appointments }: Props) {
                 p-4
 
                 dark:border-[#2A3850]
-                dark:bg-[#0D1B31]
+                dark:bg-page
               "
             >
               <button
@@ -622,9 +622,9 @@ export default function DoctorRecentAppointments({ appointments }: Props) {
                   hover:bg-gray-100
 
                   dark:border-[#3A4A63]
-                  dark:bg-[#18243A]
+                  dark:bg-page
                   dark:text-[#CBD5E1]
-                  dark:hover:bg-[#22324B]
+                  dark:hover:bg-page
                 "
               >
                 Close

@@ -192,9 +192,9 @@ export default function PaymentsTable({
                     transition
                     hover:bg-gray-50
                     dark:border-gray-600
-                    dark:bg-gray-800
+                    dark:bg-surface
                     dark:text-gray-200
-                    dark:hover:bg-gray-700
+                    dark:hover:bg-hover
                   "
                 >
                   ⋮
@@ -251,7 +251,7 @@ export default function PaymentsTable({
           border border-[#E7E8EB]
           bg-white
           dark:border-gray-700
-          dark:bg-gray-800
+          dark:bg-card
         "
       >
         <div
@@ -297,7 +297,7 @@ export default function PaymentsTable({
         bg-white
         shadow-sm
         dark:border-gray-700
-        dark:bg-gray-800
+        dark:bg-card
         dark:shadow-none
       "
     >

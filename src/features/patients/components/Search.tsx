@@ -30,7 +30,7 @@ export default function Search({
         outline-none
         focus:border-slate-500
         dark:border-gray-700
-        dark:bg-gray-900
+        dark:bg-card
         dark:text-white
         dark:placeholder:text-gray-500
         dark:focus:border-gray-500

@@ -26,3 +26,7 @@ export const patientSchema = z.object({
   state:z.string(),
   city:z.string(),
 });
+
+export const patientEditSchema = patientSchema.extend({
+  phone: z.string(),
+});

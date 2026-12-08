@@ -92,7 +92,7 @@ export default function DoctorPatientTable({ patients }: Props) {
               relative h-10 w-10 shrink-0
               overflow-hidden rounded-full
               bg-gray-100
-              dark:bg-[#1E293B]
+              dark:bg-page
             "
           >
             {patient.avatar_url ? (

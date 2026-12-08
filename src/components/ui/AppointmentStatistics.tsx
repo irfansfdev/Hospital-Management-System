@@ -41,7 +41,7 @@ export default function AppointmentStatistics({
   ];
  
   return (
-    <div className="mt-6 w-full max-w-5xl rounded-xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
+    <div className="mt-6 w-full max-w-5xl rounded-xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-card">
       {/* Header */}
       <div className="flex items-center justify-between">
         <h2 className="text-lg font-semibold text-slate-900 dark:text-white">

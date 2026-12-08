@@ -72,7 +72,7 @@ export default function PatientBillingTable({
   ];
 
   return (
-    <div className="rounded-lg border border-slate-200 bg-white p-5 dark:border-gray-700 dark:bg-gray-900">
+    <div className="rounded-lg border border-slate-200 bg-white p-5 dark:border-gray-700 dark:bg-card">
       <h2 className="mb-5 text-base font-bold text-[#0A1B39] dark:text-white">
         My Billing
       </h2>

@@ -8,6 +8,7 @@ import {
 } from "./schema";
 import { createClient } from "@/lib/supabase/server";
 import { supabaseAdmin } from "@/lib/supabase/admin";
+import { toPakistaniE164 } from "@/lib/phone";
 
 export async function addDoctorAction(formData: unknown) {
   try {
@@ -455,6 +456,71 @@ export async function updateDoctorAction(
     // ---------------------------------------
 
     const supabase = await createClient();
+    const {
+      data: { user },
+      error: userError,
+    } = await supabase.auth.getUser();
+
+    if (userError || !user) {
+      return {
+        success: false,
+        error: userError?.message || "Not authenticated.",
+      };
+    }
+
+    const { data: currentProfile, error: roleError } = await supabase
+      .from("profiles")
+      .select("role")
+      .eq("id", user.id)
+      .maybeSingle();
+
+    if (roleError) {
+      return {
+        success: false,
+        error: roleError.message,
+      };
+    }
+
+    if ((currentProfile?.role || user.user_metadata?.role) !== "admin") {
+      return {
+        success: false,
+        error: "Only admins can edit doctors.",
+      };
+    }
+
+    const formattedPhone = toPakistaniE164(parsedContact.data.phone);
+
+    if (!formattedPhone) {
+      return {
+        success: false,
+        error: "Enter a valid phone number.",
+      };
+    }
+
+    const { data: authUser, error: authLookupError } =
+      await supabaseAdmin.auth.admin.getUserById(profileId);
+
+    if (authLookupError) {
+      console.error("EDIT AUTH LOOKUP ERROR:", authLookupError);
+
+      return {
+        success: false,
+        error: authLookupError.message,
+      };
+    }
+
+    const authUpdateData: {
+      phone?: string;
+      password?: string;
+    } = {};
+
+    if (formattedPhone !== toPakistaniE164(authUser.user.phone)) {
+      authUpdateData.phone = formattedPhone;
+    }
+
+    if (parsedContact.data.password) {
+      authUpdateData.password = parsedContact.data.password;
+    }
 
     // ---------------------------------------
     // 7. Update profile
@@ -509,41 +575,22 @@ export async function updateDoctorAction(
     // 9. Update phone if needed
     // ---------------------------------------
 
-    const phone = parsedContact.data.phone.trim();
+    // Update Auth only when an Auth field actually changed.
+    if (authUpdateData.phone || authUpdateData.password) {
+      const { error: authError } =
+        await supabaseAdmin.auth.admin.updateUserById(
+          profileId,
+          authUpdateData,
+        );
 
-    const formattedPhone = phone.startsWith("03")
-      ? `+92${phone.slice(1)}`
-      : phone;
+      if (authError) {
+        console.error("EDIT AUTH ERROR:", authError);
 
-    // ---------------------------------------
-    // 10. Update Auth user
-    // ---------------------------------------
-
-    const authUpdateData: {
-      phone: string;
-      password?: string;
-    } = {
-      phone: formattedPhone,
-    };
-
-    // Only update password if admin entered one
-    if (parsedContact.data.password) {
-      authUpdateData.password = parsedContact.data.password;
-    }
-
-    const { error: authError } =
-      await supabaseAdmin.auth.admin.updateUserById(
-        profileId,
-        authUpdateData,
-      );
-
-    if (authError) {
-      console.error("EDIT AUTH ERROR:", authError);
-
-      return {
-        success: false,
-        error: authError.message,
-      };
+        return {
+          success: false,
+          error: authError.message,
+        };
+      }
     }
 
     // ---------------------------------------

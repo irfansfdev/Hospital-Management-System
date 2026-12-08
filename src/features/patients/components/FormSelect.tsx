@@ -45,7 +45,7 @@ export default function FormSelect({
             focus:ring-1
             focus:ring-blue-500
             dark:border-gray-700
-            dark:bg-gray-900
+            dark:bg-card
             dark:text-white
           "
           {...props}

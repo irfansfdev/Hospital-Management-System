@@ -20,3 +20,16 @@ export function formatPakistaniPhone(
 
   return phone;
 }
+
+export function toPakistaniE164(
+  phone: string | null | undefined,
+): string | null {
+  const normalized = phone?.trim().replace(/[\s()-]/g, "");
+
+  if (!normalized) return null;
+  if (normalized.startsWith("+92")) return normalized;
+  if (normalized.startsWith("92")) return `+${normalized}`;
+  if (normalized.startsWith("03")) return `+92${normalized.slice(1)}`;
+
+  return normalized;
+}

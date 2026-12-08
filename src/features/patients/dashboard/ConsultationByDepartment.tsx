@@ -38,7 +38,7 @@ export default function ConsultationByDepartment({
   );
 
   return (
-    <div className="w-full rounded-xl border border-slate-200 bg-white p-4 dark:border-gray-700 dark:bg-gray-900 sm:p-5">
+    <div className="w-full rounded-xl border border-slate-200 bg-white p-4 dark:border-gray-700 dark:bg-card sm:p-5">
       {/* Header */}
       <div className="mb-4 flex items-center justify-between">
         <h2 className="text-base font-bold text-slate-900 dark:text-white">

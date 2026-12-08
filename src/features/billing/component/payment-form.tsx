@@ -163,7 +163,7 @@ export default function PaymentForm({
         p-4
         shadow-sm
         dark:border-slate-700
-        dark:bg-slate-900
+        dark:bg-card
         sm:p-5
       "
     >
@@ -208,7 +208,7 @@ export default function PaymentForm({
             rounded-md
             bg-gray-50
             p-3
-            dark:bg-slate-800
+            dark:bg-surface
           "
         >
           <p className="text-xs text-gray-500 dark:text-slate-400">

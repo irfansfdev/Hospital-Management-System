@@ -33,10 +33,10 @@ const Button = ({
         {
           "bg-[#2E37A4] text-white hover:bg-[#27308f]": variant === "primary",
 
-          "bg-white text-black border border-gray-300 hover:bg-gray-100 dark:bg-[#0A162A] dark:text-[#CBD5E1] dark:border-[#3A4A63] dark:hover:bg-[#18243A]":
+          "bg-white text-black border border-gray-300 hover:bg-gray-100 dark:bg-page dark:text-[#CBD5E1] dark:border-[#3A4A63] dark:hover:bg-page":
             variant === "ghost",
 
-          "bg-[#030303] text-white hover:bg-black": variant === "apply",
+          "bg-[#2E37A4] text-white hover:bg-[#252d89]": variant === "apply",
 
           "bg-[#EF1E1E] text-white hover:bg-red-700": variant === "danger",
 

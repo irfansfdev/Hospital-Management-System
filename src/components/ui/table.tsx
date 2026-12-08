@@ -33,7 +33,7 @@ export default function Table<T extends { id: string }>({
             className="
               sticky top-0 z-10
               bg-white
-              dark:bg-[#0D1B31]
+              dark:bg-page
             "
           >
             <tr
@@ -73,7 +73,7 @@ export default function Table<T extends { id: string }>({
                   hover:bg-gray-50
 
                   dark:border-[#24344D]
-                  dark:hover:bg-[#111F35]
+                  dark:hover:bg-page
                 "
               >
                 {columns.map((column) => (

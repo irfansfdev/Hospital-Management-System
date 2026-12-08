@@ -6,7 +6,7 @@ export default function MyDoctorsCard({
   doctors = [],
 }: MyDoctorsCardProps) {
   return (
-    <div className="rounded-xl border border-slate-200 bg-white p-4 dark:border-gray-700 dark:bg-gray-900 sm:p-5">
+    <div className="rounded-xl border border-slate-200 bg-white p-4 dark:border-gray-700 dark:bg-card sm:p-5">
       <h2 className="mb-4 text-base font-semibold text-slate-900 dark:text-white">
         My Doctors
       </h2>
@@ -24,7 +24,7 @@ export default function MyDoctorsCard({
             className="flex items-center justify-between gap-3"
           >
             <div className="flex min-w-0 items-center gap-3">
-              <div className="h-10 w-10 shrink-0 overflow-hidden rounded-full bg-slate-100 dark:bg-gray-800">
+              <div className="h-10 w-10 shrink-0 overflow-hidden rounded-full bg-slate-100 dark:bg-surface">
                 {doctor.profile?.avatar_url ? (
                   <img
                     src={doctor.profile.avatar_url}

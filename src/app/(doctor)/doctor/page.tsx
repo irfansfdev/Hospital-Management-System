@@ -56,7 +56,7 @@ export default async function DoctorDashboardPage() {
             dark:border-[#2A3850]
             dark:bg-[#0A162A]
             dark:shadow-none
-            dark:hover:bg-[#0D1B31]
+            dark:hover:bg-page
           "
         >
           <div className="absolute left-0 top-0 h-full w-1 bg-blue-500" />
@@ -105,7 +105,7 @@ export default async function DoctorDashboardPage() {
             dark:border-[#2A3850]
             dark:bg-[#0A162A]
             dark:shadow-none
-            dark:hover:bg-[#0D1B31]
+            dark:hover:bg-page
           "
         >
           <div className="absolute left-0 top-0 h-full w-1 bg-[#E2B93B]" />
@@ -154,7 +154,7 @@ export default async function DoctorDashboardPage() {
             dark:border-[#2A3850]
             dark:bg-[#0A162A]
             dark:shadow-none
-            dark:hover:bg-[#0D1B31]
+            dark:hover:bg-page
           "
         >
           <div className="absolute left-0 top-0 h-full w-1 bg-emerald-500" />
@@ -203,7 +203,7 @@ export default async function DoctorDashboardPage() {
             dark:border-[#2A3850]
             dark:bg-[#0A162A]
             dark:shadow-none
-            dark:hover:bg-[#0D1B31]
+            dark:hover:bg-page
           "
         >
           <div className="absolute left-0 top-0 h-full w-1 bg-red-500" />

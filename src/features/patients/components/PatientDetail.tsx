@@ -57,7 +57,7 @@ function InfoCell({
 }) {
   return (
     <div className="flex items-start gap-3">
-      <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-slate-100 text-slate-500 dark:bg-gray-800 dark:text-gray-400">
+      <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-slate-100 text-slate-500 dark:bg-surface dark:text-gray-400">
         {icon}
       </span>
 
@@ -122,7 +122,7 @@ export default function PatientDetail({
   >("appointments");
 
   return (
-    <div className="min-h-screen space-y-6 bg-[#F5F6F8] p-6 -m-6 dark:bg-gray-950">
+    <div className="min-h-screen space-y-6 bg-[#F5F6F8] p-6 -m-6 dark:bg-page">
       {/* Back link */}
       <Link
         href="/admin/patients"
@@ -133,7 +133,7 @@ export default function PatientDetail({
       </Link>
 
       {/* Profile card */}
-      <div className="relative overflow-hidden rounded-xl border border-slate-200 bg-white p-4 sm:p-6 dark:border-gray-700 dark:bg-gray-900">
+      <div className="relative overflow-hidden rounded-xl border border-slate-200 bg-white p-4 sm:p-6 dark:border-gray-700 dark:bg-card">
         {/* Decorative vectors */}
         <img
           src="/images/Vector 7.png"
@@ -152,7 +152,7 @@ export default function PatientDetail({
         <div className="relative flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
           <div className="flex items-center gap-4">
             {/* Patient image */}
-            <div className="h-16 w-16 shrink-0 overflow-hidden rounded-full bg-slate-100 dark:bg-gray-800 sm:h-20 sm:w-20">
+            <div className="h-16 w-16 shrink-0 overflow-hidden rounded-full bg-slate-100 dark:bg-surface sm:h-20 sm:w-20">
               {patient.avatar_url ? (
                 <img
                   src={patient.avatar_url}
@@ -216,7 +216,7 @@ export default function PatientDetail({
       {/* About + Vitals */}
       <div className="grid grid-cols-1 gap-4 sm:gap-6 lg:grid-cols-2">
         {/* About */}
-        <div className="rounded-xl border border-slate-200 bg-white p-4 sm:p-6 dark:border-gray-700 dark:bg-gray-900">
+        <div className="rounded-xl border border-slate-200 bg-white p-4 sm:p-6 dark:border-gray-700 dark:bg-card">
           <SectionHeader
             icon={<UserRound size={16} />}
             title="About"
@@ -252,7 +252,7 @@ export default function PatientDetail({
         </div>
 
         {/* Vital Signs */}
-        <div className="rounded-xl border border-slate-200 bg-white p-4 sm:p-6 dark:border-gray-700 dark:bg-gray-900">
+        <div className="rounded-xl border border-slate-200 bg-white p-4 sm:p-6 dark:border-gray-700 dark:bg-card">
           <SectionHeader
             icon={<BookOpen size={16} />}
             title="Vital Signs"
@@ -300,7 +300,7 @@ export default function PatientDetail({
       </div>
 
       {/* Tabs */}
-      <div className="overflow-hidden rounded-xl border border-slate-200 bg-white dark:border-gray-700 dark:bg-gray-900">
+      <div className="overflow-hidden rounded-xl border border-slate-200 bg-white dark:border-gray-700 dark:bg-card">
         <div className="flex flex-col gap-4 border-b border-slate-200 px-4 pt-4 dark:border-gray-700 sm:flex-row sm:items-center sm:justify-between sm:px-6">
           <div className="flex items-center gap-6">
             {(

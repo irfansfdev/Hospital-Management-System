@@ -29,13 +29,13 @@ export default async function SettingsLayout({
     role === "admin" ? adminLinks : role === "doctor" ? doctorLinks : patientLinks;
 
   return (
-    <div className="flex flex-col md:flex-row min-h-screen bg-[#F7F8FC] dark:bg-[#091326] max-w-full overflow-x-hidden">
+    <div className="flex flex-col md:flex-row min-h-screen bg-[#F7F8FC] dark:bg-page max-w-full overflow-x-hidden">
       <Sidebar links={links} />
       
       <div className="flex flex-1 flex-col pt-[64px] md:pt-0 min-w-0 max-w-full">
         <Navbar profileSettingsHref="/settings/profile" />
       
-        <main className="flex-1 p-4 md:p-8 bg-[#F7F8FC] dark:bg-[#091326] w-full max-w-full overflow-x-hidden [&_form]:max-w-full [&_input]:max-w-full [&_select]:max-w-full">
+        <main className="flex-1 p-4 md:p-8 bg-[#F7F8FC] dark:bg-page w-full max-w-full overflow-x-hidden [&_form]:max-w-full [&_input]:max-w-full [&_select]:max-w-full">
           <SettingsPanel baseHref="/settings" showOtherCategories={role === "admin"}>
             <div className="w-full max-w-full overflow-hidden">
               {children}

@@ -4,6 +4,7 @@ import { createClient } from "@/lib/supabase/server";
 import { supabaseAdmin } from "@/lib/supabase/admin";
 import { formatPakistaniPhone } from "@/lib/phone";
 import { paginateQuery } from "@/lib/paginateQuery";
+import { MAX_PATIENT_IMAGE_SIZE_BYTES } from "./constants";
 
 
 
@@ -93,15 +94,27 @@ export async function getPatients({
 
       patient.phone = formatPakistaniPhone(authUser?.user?.phone);
 
-      if (patient.profile?.[0]?.avatar_url) {
-        const path = patient.profile[0].avatar_url.split("/images/")[1];
+      const profile = Array.isArray(patient.profile)
+        ? patient.profile[0]
+        : patient.profile;
 
-        const { data: image } = await supabase.storage
-          .from("images")
-          .createSignedUrl(path, 60 * 60 * 24 * 365 * 5);
+      if (profile?.avatar_url) {
+        const path = profile.avatar_url.split("/images/")[1]?.split("?")[0];
 
-        patient.profile[0].avatar_url = image?.signedUrl ?? null;
+        if (path) {
+          const { data: image, error: imageError } = await supabase.storage
+            .from("images")
+            .createSignedUrl(path, 60 * 60 * 24 * 365 * 5);
+
+          if (imageError) {
+            throw new Error(imageError.message);
+          }
+
+          profile.avatar_url = image.signedUrl;
+        }
       }
+
+      patient.profile = profile ?? null;
 
       if (patient.doctor?.[0]?.profile?.[0]?.avatar_url) {
         const path = patient.doctor[0].profile[0].avatar_url.split("/images/")[1];
@@ -201,10 +214,65 @@ export async function getPatientById(id: string) {
 }
 export async function updatePatient(
   id: string,
-  formData: any
+  formData: any,
+  imageFile: File | null = null,
 ) {
   const supabase = await createClient();
 
+  const {
+    data: { user },
+    error: userError,
+  } = await supabase.auth.getUser();
+
+  if (userError || !user) {
+    throw new Error(userError?.message || "Not authenticated.");
+  }
+
+  const { data: currentProfile, error: roleError } = await supabase
+    .from("profiles")
+    .select("role")
+    .eq("id", user.id)
+    .maybeSingle();
+
+  if (roleError) {
+    throw new Error(roleError.message);
+  }
+
+  if ((currentProfile?.role || user.user_metadata?.role) !== "admin") {
+    throw new Error("Only admins can edit patients.");
+  }
+
+  let avatarUrl: string | null = null;
+
+  if (imageFile) {
+    if (imageFile.size > MAX_PATIENT_IMAGE_SIZE_BYTES) {
+      throw new Error("Patient image must be 5 MB or smaller.");
+    }
+
+    if (!imageFile.type.startsWith("image/")) {
+      throw new Error("Please upload a valid image.");
+    }
+
+    const fileExtension = imageFile.name.split(".").pop();
+    const filePath = `Patients/${crypto.randomUUID()}${fileExtension ? `.${fileExtension}` : ""}`;
+    const { error: uploadError } = await supabase.storage
+      .from("images")
+      .upload(filePath, imageFile);
+
+    if (uploadError) {
+      throw new Error(uploadError.message);
+    }
+
+    const { data: image, error: signedUrlError } = await supabase.storage
+      .from("images")
+      .createSignedUrl(filePath, 60 * 60 * 24 * 365 * 5);
+
+    if (signedUrlError) {
+      throw new Error(signedUrlError.message);
+    }
+
+    avatarUrl = image.signedUrl;
+  }
 
   // pehle patient update
   const { data: patient, error: patientError } =
@@ -237,6 +305,7 @@ export async function updatePatient(
         country: formData.country,
         state: formData.state,
         city: formData.city,
+        ...(avatarUrl ? { avatar_url: avatarUrl } : {}),
       })
       .eq("id", patient.profile_id);
 
@@ -244,41 +313,25 @@ export async function updatePatient(
   if (profileError) {
     throw new Error(profileError.message);
   }
- // 4. Password update
-  // Password empty ho to purana password same rahega
+  const authUpdate: { password?: string } = {};
+
   if (formData.password) {
-    const { error: passwordError } =
+    authUpdate.password = formData.password;
+  }
+
+  if (authUpdate.password) {
+    const { error: authUpdateError } =
       await supabaseAdmin.auth.admin.updateUserById(
         patient.profile_id,
-        {
-          password: formData.password,
-        }
+        authUpdate,
       );
 
-    if (passwordError) {
-      throw new Error(passwordError.message);
+    if (authUpdateError) {
+      throw new Error(authUpdateError.message);
     }
   }
- if (formData.phone) {
-  const phone = formData.phone.startsWith("03")
-    ? "+92" + formData.phone.slice(1)
-    : formData.phone;
-
-  const { error: phoneError } =
-    await supabaseAdmin.auth.admin.updateUserById(
-      patient.profile_id,
-      {
-        phone,
-      }
-    );
-
-  if (phoneError) {
-    throw new Error(phoneError.message);
-  }
-}
 
   return patient;
-
 }
 
 
@@ -416,6 +469,13 @@ type CreatePatientInput = {
 export async function createPatient(formData: CreatePatientInput) {
   console.log("FORM IMAGE:", formData.imageFile);
   const supabase = await createClient();
+
+  if (
+    formData.imageFile &&
+    formData.imageFile.size > MAX_PATIENT_IMAGE_SIZE_BYTES
+  ) {
+    throw new Error("Patient image must be 5 MB or smaller.");
+  }
 
     const phone = formData.phone.startsWith("03")
     ? "+92" + formData.phone.slice(1)

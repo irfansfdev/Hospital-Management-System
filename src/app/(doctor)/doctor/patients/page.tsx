@@ -27,7 +27,7 @@ export default async function DoctorPatientsPage() {
             text-xs font-medium
             text-[#2E37A4]
 
-            dark:bg-[#312E81]/30
+            dark:bg-page
             dark:text-[#A5B4FC]
 
             md:text-sm

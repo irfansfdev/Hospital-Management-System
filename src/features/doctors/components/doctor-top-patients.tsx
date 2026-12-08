@@ -127,7 +127,7 @@ export default function DoctorTopPatients({ patients }: Props) {
                     overflow-hidden rounded-full
                     bg-gray-100
 
-                    dark:bg-[#1E293B]
+                    dark:bg-page
                   "
                 >
                   {patient.avatar_url ? (

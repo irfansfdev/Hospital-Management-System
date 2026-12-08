@@ -158,7 +158,7 @@ export default function InvoiceDetail({
           bg-white
           shadow-sm
           dark:border-slate-700
-          dark:bg-slate-900
+          dark:bg-card
         "
       >
         {/* TOP HEADER */}
@@ -346,7 +346,7 @@ export default function InvoiceDetail({
           >
             <table className="w-full min-w-[750px] border-collapse">
               <thead>
-                <tr className="bg-[#F4F5F7] dark:bg-slate-800">
+                <tr className="bg-[#F4F5F7] dark:bg-surface">
                   <th className="w-12 px-4 py-3.5 text-center text-sm font-semibold text-[#0A1B39] dark:text-slate-100">
                     #
                   </th>

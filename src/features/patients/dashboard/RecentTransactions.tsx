@@ -56,7 +56,7 @@ export default function RecentTransactions({
   currency = "Rs. ",
 }: RecentTransactionsProps) {
   return (
-    <div className="flex h-full flex-col rounded-xl border border-slate-200 bg-white p-4 dark:border-gray-700 dark:bg-gray-900 sm:p-5">
+    <div className="flex h-full flex-col rounded-xl border border-slate-200 bg-white p-4 dark:border-gray-700 dark:bg-card sm:p-5">
       {/* Header */}
       <div className="mb-4">
         <h2 className="text-base font-bold text-slate-900 dark:text-white">
@@ -80,7 +80,7 @@ export default function RecentTransactions({
             >
               {/* Doctor */}
               <div className="flex min-w-0 items-center gap-3">
-                <span className="relative flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-full bg-slate-100 text-slate-400 dark:bg-gray-800 dark:text-gray-400">
+                <span className="relative flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-full bg-slate-100 text-slate-400 dark:bg-surface dark:text-gray-400">
                   {t.avatar_url ? (
                     <Image
                       src={t.avatar_url}

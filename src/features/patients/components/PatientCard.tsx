@@ -21,11 +21,11 @@ export function PatientCard({
   patient: PatientCardData;
 }) {
   return (
-    <div className="border border-slate-200 bg-white p-4 dark:border-gray-700 dark:bg-gray-900">
+    <div className="border border-slate-200 bg-white p-4 dark:border-gray-700 dark:bg-card">
       {/* Patient Header */}
       <div className="flex min-w-0 items-center gap-3">
         {/* Patient Image */}
-        <div className="h-12 w-12 shrink-0 overflow-hidden rounded-full bg-slate-100 dark:bg-gray-800">
+        <div className="h-12 w-12 shrink-0 overflow-hidden rounded-full bg-slate-100 dark:bg-surface">
           {patient.profile?.avatar_url ? (
             <img
               src={patient.profile.avatar_url}

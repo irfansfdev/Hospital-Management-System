@@ -65,7 +65,7 @@ export default function PatientActions({
           onClick={() =>
             router.push(`/admin/patients/${id}`)
           }
-          className="h-8 w-8 border-0 bg-transparent p-0 hover:bg-slate-100 dark:bg-transparent dark:hover:bg-gray-800"
+          className="h-8 w-8 border-0 bg-transparent p-0 hover:bg-slate-100 dark:bg-transparent dark:hover:bg-page"
         />
 
         {/* Edit */}
@@ -79,7 +79,7 @@ export default function PatientActions({
             console.log("EDIT CLICKED", id);
             router.push(`/admin/patients/${id}/edit`);
           }}
-          className="h-8 w-8 border-0 bg-transparent p-0 hover:bg-slate-100 dark:bg-transparent dark:hover:bg-gray-800"
+          className="h-8 w-8 border-0 bg-transparent p-0 hover:bg-slate-100 dark:bg-transparent dark:hover:bg-page"
         />
 
         {/* Delete */}
@@ -93,14 +93,14 @@ export default function PatientActions({
             setErrorMessage("");
             setShowModal(true);
           }}
-          className="h-8 w-8 border-0 bg-transparent p-0 hover:bg-slate-100 dark:bg-transparent dark:hover:bg-gray-800"
+          className="h-8 w-8 border-0 bg-transparent p-0 hover:bg-slate-100 dark:bg-transparent dark:hover:bg-page"
         />
       </div>
 
       {/* Delete Modal */}
       {showModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4">
-          <div className="max-h-[85vh] w-full max-w-md overflow-y-auto overflow-x-hidden rounded-xl bg-white p-5 shadow-xl dark:bg-gray-900 sm:p-6">
+          <div className="max-h-[85vh] w-full max-w-md overflow-y-auto overflow-x-hidden rounded-xl bg-white p-5 shadow-xl dark:bg-card sm:p-6">
             <h2 className="w-full break-words text-lg font-semibold text-slate-900 dark:text-white">
               Delete Patient
             </h2>
@@ -125,7 +125,7 @@ export default function PatientActions({
                 text="Cancel"
                 onClick={handleCloseModal}
                 disabled={loading}
-                className="w-full sm:w-auto dark:text-gray-200 dark:hover:bg-gray-800"
+                className="w-full sm:w-auto dark:text-gray-200 dark:hover:bg-page"
               />
 
               {/* Delete */}

@@ -10,7 +10,7 @@ export default function PatientsList({
   patients,
 }: PatientsListProps) {
   return (
-    <div className="mt-4 overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm dark:border-gray-700 dark:bg-gray-900">
+    <div className="mt-4 overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm dark:border-gray-700 dark:bg-card">
       <div className="overflow-x-auto">
         <Table columns={columns} data={patients} />
       </div>

@@ -37,7 +37,7 @@ export default async function DoctorLayout({
           <Navbar profileSettingsHref="/settings/profile" />
         </div>
         
-        <main className="flex-1 bg-[#F7F8FC] p-4 dark:bg-[#091326] md:p-8 print:min-h-0 print:bg-white print:p-0">
+        <main className="flex-1 bg-[#F7F8FC] p-4 dark:bg-page md:p-8 print:min-h-0 print:bg-white print:p-0">
           {children}
         </main>
         

@@ -45,9 +45,9 @@ export default async function PaymentsPage() {
               hover:bg-gray-50
               hover:text-[#2E37A4]
               dark:border-gray-700
-              dark:bg-gray-800
+              dark:bg-surface
               dark:text-gray-400
-              dark:hover:bg-gray-700
+              dark:hover:bg-page
               dark:hover:text-indigo-400
             "
           >

@@ -19,7 +19,7 @@ const DashboardStatCard = ({
         hover:-translate-y-0.5
         hover:shadow-md
         dark:border-slate-700
-        dark:bg-slate-900
+        dark:bg-card
       "
     >
       {/* Icon */}

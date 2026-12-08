@@ -10,21 +10,22 @@
   --muted: #64748b;
   --hover: #f3f4f6;
 
-  /* Added: distinct surfaces for cards/panels vs. the page they sit on. */
   --card: #ffffff;
   --page: #f5f6f8;
+  --surface: #f1f5f9;
 }
 
 .dark {
-  --background: #0a0a0a;
-  --foreground: #ededed;
+  --background: #0a162a;
+  --foreground: #e5edf8;
 
-  --border: #334155;
-  --muted: #94a3b8;
-  --hover: #1e293b;
+  --border: #2a3e5b;
+  --muted: #9aadc7;
+  --hover: #0a162a;
 
-  --card: #111318;
-  --page: #0a0a0a;
+  --card: #0a162a;
+  --page: #0a162a;
+  --surface: #0a162a;
 }
 
 @theme inline {
@@ -35,6 +36,7 @@
   --color-hover: var(--hover);
   --color-card: var(--card);
   --color-page: var(--page);
+  --color-surface: var(--surface);
 
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
@@ -69,8 +71,8 @@ input:-webkit-autofill:active {
 .dark input:-webkit-autofill:hover,
 .dark input:-webkit-autofill:focus,
 .dark input:-webkit-autofill:active {
-  -webkit-box-shadow: 0 0 0 1000px #1f2937 inset !important;
-  box-shadow: 0 0 0 1000px #1f2937 inset !important;
+  -webkit-box-shadow: 0 0 0 1000px #0a162a inset !important;
+  box-shadow: 0 0 0 1000px #0a162a inset !important;
   -webkit-text-fill-color: #ffffff !important;
   caret-color: #ffffff !important;
 }

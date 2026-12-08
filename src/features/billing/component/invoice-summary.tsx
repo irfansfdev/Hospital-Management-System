@@ -232,7 +232,7 @@ export default function InvoiceSummary({
                     ${
                       roundOff
                         ? "bg-[#2E37A4]"
-                        : "bg-slate-300 dark:bg-slate-700"
+                        : "bg-slate-300 dark:bg-surface"
                     }
                   `}
                 >

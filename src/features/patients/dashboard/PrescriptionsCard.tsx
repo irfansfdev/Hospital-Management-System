@@ -53,7 +53,7 @@ export default function PrescriptionsCard({
 
   return (
     <>
-      <div className="rounded-xl border border-slate-200 bg-white p-4 dark:border-gray-700 dark:bg-gray-900 sm:p-5">
+      <div className="rounded-xl border border-slate-200 bg-white p-4 dark:border-gray-700 dark:bg-card sm:p-5">
         <h2 className="mb-4 text-base font-semibold text-slate-900 dark:text-white">
           Prescriptions
         </h2>
@@ -75,7 +75,7 @@ export default function PrescriptionsCard({
                 className="flex items-center justify-between gap-3"
               >
                 <div className="flex min-w-0 items-center gap-3">
-                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-slate-100 text-slate-500 dark:bg-gray-800 dark:text-gray-400">
+                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-slate-100 text-slate-500 dark:bg-surface dark:text-gray-400">
                     <FileText size={16} />
                   </span>
 
@@ -130,7 +130,7 @@ export default function PrescriptionsCard({
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4">
           <div
             id="prescription-print"
-            className="relative max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-xl bg-white p-6 shadow-xl dark:bg-gray-900"
+            className="relative max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-xl bg-white p-6 shadow-xl dark:bg-card"
           >
             <button
               type="button"
@@ -166,7 +166,7 @@ export default function PrescriptionsCard({
               </h3>
 
               <div className="grid grid-cols-2 gap-3 sm:grid-cols-5">
-                <div className="rounded-lg bg-slate-50 p-3 dark:bg-gray-800">
+                <div className="rounded-lg bg-slate-50 p-3 dark:bg-surface">
                   <p className="text-xs text-slate-500 dark:text-gray-400">
                     Temperature
                   </p>
@@ -175,7 +175,7 @@ export default function PrescriptionsCard({
                   </p>
                 </div>
 
-                <div className="rounded-lg bg-slate-50 p-3 dark:bg-gray-800">
+                <div className="rounded-lg bg-slate-50 p-3 dark:bg-surface">
                   <p className="text-xs text-slate-500 dark:text-gray-400">
                     Heart Rate
                   </p>
@@ -184,7 +184,7 @@ export default function PrescriptionsCard({
                   </p>
                 </div>
 
-                <div className="rounded-lg bg-slate-50 p-3 dark:bg-gray-800">
+                <div className="rounded-lg bg-slate-50 p-3 dark:bg-surface">
                   <p className="text-xs text-slate-500 dark:text-gray-400">
                     Weight
                   </p>
@@ -193,7 +193,7 @@ export default function PrescriptionsCard({
                   </p>
                 </div>
 
-                <div className="rounded-lg bg-slate-50 p-3 dark:bg-gray-800">
+                <div className="rounded-lg bg-slate-50 p-3 dark:bg-surface">
                   <p className="text-xs text-slate-500 dark:text-gray-400">
                     Height
                   </p>
@@ -202,7 +202,7 @@ export default function PrescriptionsCard({
                   </p>
                 </div>
 
-                <div className="rounded-lg bg-slate-50 p-3 dark:bg-gray-800">
+                <div className="rounded-lg bg-slate-50 p-3 dark:bg-surface">
                   <p className="text-xs text-slate-500 dark:text-gray-400">
                     SpO2
                   </p>
@@ -222,7 +222,7 @@ export default function PrescriptionsCard({
               selectedPrescription.prescription_items.length > 0 ? (
                 <div className="overflow-x-auto rounded-lg border border-slate-200 dark:border-gray-700">
                   <table className="w-full text-sm">
-                    <thead className="bg-slate-50 dark:bg-gray-800">
+                    <thead className="bg-slate-50 dark:bg-surface">
                       <tr>
                         <th className="px-3 py-3 text-left font-semibold text-slate-700 dark:text-gray-300">
                           Medicine
@@ -280,7 +280,7 @@ export default function PrescriptionsCard({
                   Doctor&apos;s Advice
                 </h3>
 
-                <div className="rounded-lg bg-slate-50 p-4 text-sm text-slate-600 dark:bg-gray-800 dark:text-gray-300">
+                <div className="rounded-lg bg-slate-50 p-4 text-sm text-slate-600 dark:bg-surface dark:text-gray-300">
                   {selectedPrescription.advice}
                 </div>
               </div>

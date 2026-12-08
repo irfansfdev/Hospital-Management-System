@@ -7,7 +7,7 @@ export default async function NewPatientPage() {
   const doctors = await getDoctors();
 
   return (
-    <div className="min-h-screen space-y-6 bg-[#F5F6F8] p-6 -m-6 dark:bg-gray-950">
+    <div className="min-h-screen space-y-6 bg-[#F5F6F8] p-6 -m-6 dark:bg-page">
       <div className="mx-auto w-full max-w-4xl px-4 sm:px-8">
         {/* Back link */}
       <Link

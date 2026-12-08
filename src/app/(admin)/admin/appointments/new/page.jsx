@@ -207,7 +207,7 @@ function AppointmentForm() {
               <button 
                 type="button" 
                 onClick={() => { if (!isPatientFixed) { setPatientOpen(!patientOpen); setDoctorOpen(false); } }}
-                className={`w-full flex justify-between items-center border border-border rounded-lg p-3 text-sm transition ${isPatientFixed ? 'bg-slate-100 dark:bg-slate-800 text-slate-500 cursor-not-allowed opacity-80' : 'bg-background text-foreground focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500'}`}
+                className={`w-full flex justify-between items-center border border-border rounded-lg p-3 text-sm transition ${isPatientFixed ? 'bg-slate-100 dark:bg-surface text-slate-500 cursor-not-allowed opacity-80' : 'bg-background text-foreground focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500'}`}
               >
                 <span className="truncate">
                   {selectedPatient?.profile?.full_name 
@@ -252,7 +252,7 @@ function AppointmentForm() {
               <button 
                 type="button" 
                 onClick={() => { if (!isDoctorFixed) { setDoctorOpen(!doctorOpen); setPatientOpen(false); } }}
-                className={`w-full flex justify-between items-center border border-border rounded-lg p-3 text-sm transition ${isDoctorFixed ? 'bg-slate-100 dark:bg-slate-800 text-slate-500 cursor-not-allowed opacity-80' : 'bg-background text-foreground focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500'}`}
+                className={`w-full flex justify-between items-center border border-border rounded-lg p-3 text-sm transition ${isDoctorFixed ? 'bg-slate-100 dark:bg-surface text-slate-500 cursor-not-allowed opacity-80' : 'bg-background text-foreground focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500'}`}
               >
                 <span className="truncate">
                   {selectedDoctor?.profile?.full_name 

@@ -76,7 +76,7 @@ function StatCard({
   sparklineColor?: string;
 }) {
   return (
-    <div className="flex w-full flex-col rounded-xl border border-slate-200 bg-white p-4 dark:border-gray-700 dark:bg-gray-900 sm:p-5">
+    <div className="flex w-full flex-col rounded-xl border border-slate-200 bg-white p-4 dark:border-gray-700 dark:bg-card sm:p-5">
       <div className="flex items-center gap-3">
         <span
           className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full ${iconBg}`}

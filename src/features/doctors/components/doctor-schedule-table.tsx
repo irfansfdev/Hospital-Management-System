@@ -134,7 +134,7 @@ export default function DoctorScheduleTable({ doctors }: Props) {
       render: (doctor: DoctorScheduleListItem) => (
         <div className="flex min-w-[180px] items-center gap-2 sm:gap-3">
           {/* Doctor Image */}
-          <div className="relative h-9 w-9 shrink-0 overflow-hidden rounded-full bg-gray-100 dark:bg-[#16243A] sm:h-11 sm:w-11">
+          <div className="relative h-9 w-9 shrink-0 overflow-hidden rounded-full bg-gray-100 dark:bg-page sm:h-11 sm:w-11">
             {doctor.profile?.avatar_url ? (
               <Image
                 src={doctor.profile.avatar_url}
@@ -229,7 +229,7 @@ export default function DoctorScheduleTable({ doctors }: Props) {
                 className={`flex h-8 w-8 items-center justify-center rounded-full text-xs font-medium sm:h-10 sm:w-10 sm:text-sm ${
                   isActive
                     ? "bg-[#2E37A4] text-white"
-                    : "bg-[#F1F3F5] text-[#0A1B39] dark:bg-[#16243A] dark:text-slate-300"
+                    : "bg-[#F1F3F5] text-[#0A1B39] dark:bg-page dark:text-slate-300"
                 }`}
               >
                 {day.label}
@@ -248,7 +248,7 @@ export default function DoctorScheduleTable({ doctors }: Props) {
         <div className="flex items-center justify-end gap-2">
           <Link
             href={`/admin/doctors/${doctor.id}`}
-            className="flex h-8 w-8 items-center justify-center rounded-lg border border-gray-200 text-[#2E37A4] transition hover:bg-gray-50 dark:border-[#26364D] dark:text-[#8B93FF] dark:hover:bg-[#16243A]"
+            className="flex h-8 w-8 items-center justify-center rounded-lg border border-gray-200 text-[#2E37A4] transition hover:bg-gray-50 dark:border-[#26364D] dark:text-[#8B93FF] dark:hover:bg-page"
             title="View Doctor"
           >
             <Eye size={16} />
@@ -267,7 +267,7 @@ export default function DoctorScheduleTable({ doctors }: Props) {
             Doctor Schedule
           </h1>
 
-          <span className="rounded-md bg-[#EEF0FF] px-2.5 py-1 text-xs font-medium text-[#2E37A4] dark:bg-[#1D2B45] dark:text-[#A5ABFF] md:text-sm">
+          <span className="rounded-md bg-[#EEF0FF] px-2.5 py-1 text-xs font-medium text-[#2E37A4] dark:bg-page dark:text-[#A5ABFF] md:text-sm">
             Total Doctors : {doctors.length}
           </span>
         </div>

@@ -148,7 +148,7 @@ export function Sidebar({
 
         <button
           onClick={() => setIsOpen(true)}
-          className="p-2 rounded-xl border border-[#E5E7EB] dark:border-[#3A4A63] bg-white dark:bg-[#152035] hover:bg-[#F7F8FC] dark:hover:bg-[#18243A]"
+          className="p-2 rounded-xl border border-[#E5E7EB] dark:border-[#3A4A63] bg-white dark:bg-page hover:bg-[#F7F8FC] dark:hover:bg-page"
         >
           <Menu size={20} className="text-[#0A1B39] dark:text-[#F8FAFC]" />
         </button>
@@ -191,7 +191,7 @@ export function Sidebar({
           {/* Mobile Close Button */}
           <button
             onClick={() => setIsOpen(false)}
-            className="md:hidden absolute right-5 top-1/2 -translate-y-1/2 h-9 w-9 rounded-full border border-[#E5E7EB] dark:border-[#3A4A63] bg-white dark:bg-[#152035] flex items-center justify-center hover:bg-[#F7F8FC] dark:hover:bg-[#18243A] z-10"
+            className="md:hidden absolute right-5 top-1/2 -translate-y-1/2 h-9 w-9 rounded-full border border-[#E5E7EB] dark:border-[#3A4A63] bg-white dark:bg-page flex items-center justify-center hover:bg-[#F7F8FC] dark:hover:bg-page z-10"
           >
             <X size={16} className="text-[#667085] dark:text-[#CBD5E1]" />
           </button>
@@ -199,7 +199,7 @@ export function Sidebar({
           {/* Collapse Button */}
           <button
             onClick={() => setIsCollapsed(!isCollapsed)}
-            className={`hidden md:flex absolute top-1/2 -translate-y-1/2 h-9 w-9 rounded-full border border-[#E5E7EB] dark:border-[#3A4A63] bg-white dark:bg-[#152035] items-center justify-center hover:bg-[#F7F8FC] dark:hover:bg-[#18243A] z-10 ${
+            className={`hidden md:flex absolute top-1/2 -translate-y-1/2 h-9 w-9 rounded-full border border-[#E5E7EB] dark:border-[#3A4A63] bg-white dark:bg-page items-center justify-center hover:bg-[#F7F8FC] dark:hover:bg-page z-10 ${
               isCollapsed ? "right-1/2 translate-x-1/2" : "right-5"
             }`}
           >
@@ -268,7 +268,7 @@ export function Sidebar({
                           className={`group w-full flex items-center justify-between rounded-xl px-4 py-3 transition-all duration-200 ${
                             isActive
                               ? "bg-[#F5F6FA] dark:bg-[#211E46]"
-                              : "hover:bg-[#F5F6FA] dark:hover:bg-[#18243A]"
+                              : "hover:bg-[#F5F6FA] dark:hover:bg-page"
                           }`}
                         >
                           <div className="flex items-center gap-3">
@@ -314,7 +314,7 @@ export function Sidebar({
                           className={`group flex items-center justify-between rounded-xl px-4 py-3 transition-all duration-200 ${
                             isActive
                               ? "bg-[#F5F6FA] dark:bg-[#211E46]"
-                              : "hover:bg-[#F5F6FA] dark:hover:bg-[#18243A]"
+                              : "hover:bg-[#F5F6FA] dark:hover:bg-page"
                           }`}
                         >
                           <div className="flex items-center gap-3">
@@ -367,7 +367,7 @@ export function Sidebar({
                                 className={`flex items-center gap-3 py-2 px-2 rounded-lg transition-colors ${
                                   isSubActive
                                     ? "bg-[#F5F6FA] dark:bg-[#211E46]"
-                                    : "hover:bg-gray-50 dark:hover:bg-[#18243A]"
+                                    : "hover:bg-gray-50 dark:hover:bg-page"
                                 }`}
                               >
                                 <span
